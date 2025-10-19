@@ -1,0 +1,41 @@
+Trainer Name,Session Date,Topic,Duration,Feedback Rating,Mode,Location
+Arjun Kumar,########,Intro to ML,2 hrs,4.8,Online,Chennai
+Meena R,########,Data Cleaning,3 hrs,4.5,Offline,Trichy
+Rahul Dev,09/10/2025,Cloud Infra Setup,2.5 hrs,4.9,Online,Bangalore
+Suresh V,########,Data Cleaning,2.0 hrs,4.3,Online,Trichy
+Arjun Kumar,########,Power BI Dashboards,1.5 hrs,4.6,Online,Kolkata
+Tarun W,15/07/2025,Azure Fundamentals,4.0 hrs,4.7,Online,Mumbai
+Kavita Joshi,04/07/2025,Time Series Analysis,3.5 hrs,4.3,Offline,Ahmedabad
+Shreya L,########,SQL Basics,1.5 hrs,4.3,Offline,Pune
+Jasmine D,09/06/2025,Docker & K8s,4.0 hrs,4.8,Offline,Mumbai
+Suresh V,########,Data Cleaning,3.0 hrs,4.6,Online,Bangalore
+Gopal T,13/06/2025,Advanced Python,4.0 hrs,4.7,Online,Kolkata
+Meena R,07/06/2025,Advanced Python,3.0 hrs,4,Online,Ahmedabad
+Ravi K,03/10/2025,AWS Services,3.0 hrs,4.5,Offline,Kolkata
+Rajesh N,########,Docker & K8s,2.0 hrs,4.9,Online,Mumbai
+Rahul Dev,23/07/2025,Azure Fundamentals,4.0 hrs,4.2,Online,Kolkata
+Sunita H,20/07/2025,Data Cleaning,4.0 hrs,4.1,Offline,Delhi
+Arjun Kumar,01/06/2025,Intro to ML,4.0 hrs,4,Offline,Pune
+Tarun W,11/07/2025,Power BI Dashboards,1.5 hrs,4.9,Online,Bangalore
+Priya Sharma,08/07/2025,Power BI Dashboards,3.0 hrs,5,Offline,Kolkata
+Nisha P,06/06/2025,Advanced Python,3.5 hrs,5,Online,Kolkata
+Ravi K,########,Docker & K8s,4.0 hrs,5,Online,Pune
+Manoj Z,########,JavaScript ES6,3.5 hrs,4.7,Offline,Trichy
+Rajesh N,07/09/2025,Frontend Dev,3.0 hrs,4.4,Online,Mumbai
+Tarun W,09/05/2025,Time Series Analysis,2.0 hrs,4.4,Online,Ahmedabad
+Alok C,21/06/2025,Advanced Python,3.0 hrs,4.2,Offline,Hyderabad
+Alok C,########,System Design,3.0 hrs,4.4,Online,Mumbai
+Hema G,08/05/2025,Intro to ML,3.5 hrs,4.9,Offline,Delhi
+Arjun Kumar,########,React Hooks,4.0 hrs,5,Online,Mumbai
+Anjali M,06/06/2025,Intro to ML,2.0 hrs,4.1,Offline,Jaipur
+Tarun W,12/07/2025,JavaScript ES6,3.5 hrs,4.6,Online,Ahmedabad
+Sunita H,########,React Hooks,2.5 hrs,4.6,Offline,Mumbai
+Sunita H,01/10/2025,AWS Services,2.5 hrs,4.3,Online,Jaipur
+Arjun Kumar,29/07/2025,Ethical Hacking,4.0 hrs,4.6,Online,Jaipur
+Vikram S,09/06/2025,SQL Basics,4.0 hrs,4,Offline,Ahmedabad
+Jasmine D,########,Frontend Dev,4.0 hrs,5,Offline,Trichy
+Kavita Joshi,########,Tableau Reporting,4.0 hrs,4.7,Offline,Pune
+Rahul Dev,04/06/2025,Tableau Reporting,2.0 hrs,5,Online,Mumbai
+Hema G,28/06/2025,Data Cleaning,3.0 hrs,4.9,Online,Ahmedabad
+Anjali M,02/10/2025,Tableau Reporting,2.0 hrs,4.1,Online,Jaipur
+Tarun W,26/07/2025,AWS Services,1.5 hrs,4.2,Online,Jaipur

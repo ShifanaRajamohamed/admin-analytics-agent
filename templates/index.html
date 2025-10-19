@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Shadower Agent</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    {% set session_controls = true %}
+    {% include 'sub/sidebar.html' %}
+
+    <!-- Main Content Area -->
+    <div class="main-content" id="mainContent">
+        <div class="header">
+            <div class="header-content">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleSidebar()">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                <div class="header-title">
+                    <h1>LinkedIn Article Rewriter</h1>
+                    <p>Enter a LinkedIn article URL to get a rewritten version.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="chat-container">
+            <div class="messages" id="messages">
+                <div class="message assistant">
+                    <div class="message-avatar">AI</div>
+                    <div class="message-content">
+                        <p>Hello! I'm your LinkedIn Shadower Agent. Provide a LinkedIn article URL, and I'll rewrite it for you!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <form class="input-form" id="articleForm">
+                <textarea class="input-field" id="articleUrlInput" placeholder="Enter LinkedIn article URL here..." rows="3"
+                    required></textarea>
+                <button type="submit" class="send-btn" id="rewriteBtn">Rewrite Article</button>
+            </form>
+        </div>
+
+        <script>
+            const messagesContainer = document.getElementById('messages');
+            const articleForm = document.getElementById('articleForm');
+            const articleUrlInput = document.getElementById('articleUrlInput');
+            const rewriteBtn = document.getElementById('rewriteBtn');
+
+            function addMessage(content, isUser = false, isHtml = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${isUser ? 'user' : 'assistant'}`;
+
+                const avatar = document.createElement('div');
+                avatar.className = 'message-avatar';
+                avatar.textContent = isUser ? 'U' : 'AI';
+
+                const messageContent = document.createElement('div');
+                messageContent.className = 'message-content';
+
+                if (isHtml) {
+                    messageContent.innerHTML = content;
+                } else {
+                    // For user messages, preserve line breaks by converting them to <br> tags
+                    const formattedContent = content.replace(/\n/g, '<br>');
+                    messageContent.innerHTML = formattedContent;
+                }
+
+                messageDiv.appendChild(avatar);
+                messageDiv.appendChild(messageContent);
+                messagesContainer.appendChild(messageDiv);
+
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+                return messageDiv;
+            }
+
+            function addLoadingMessage() {
+                const loadingContent = '<div class="loading">Rewriting article...</div>';
+                addMessage(loadingContent);
+                return messagesContainer.lastElementChild;
+            }
+
+            async function rewriteArticle(url) {
+                const formData = new FormData();
+                formData.append('article_url', url);
+
+                const response = await fetch('/rewrite-article', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                return await response.json();
+            }
+
+            // Session management functions (simplified for this agent)
+            window.clearConversation = async function () {
+                // Clear the UI
+                const messages = document.querySelectorAll('.message:not(.assistant):not(:first-child)');
+                messages.forEach(msg => msg.remove());
+                addMessage('<p>Conversation history cleared. Enter a new LinkedIn article URL!</p>');
+            };
+
+            window.newSession = function () {
+                window.clearConversation(); // For this agent, new session is just clearing
+            };
+
+            articleForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const url = articleUrlInput.value.trim();
+                if (!url) return;
+
+                addMessage(`Rewriting article from: ${url}`, true);
+                articleUrlInput.value = '';
+                rewriteBtn.disabled = true;
+
+                const loadingMsg = addLoadingMessage();
+
+                try {
+                    const result = await rewriteArticle(url);
+                    messagesContainer.removeChild(loadingMsg);
+
+                    if (result.error) {
+                        addMessage(`<div class="error-message">Error: ${result.error}</div>`);
+                    } else {
+                        addMessage(`<h3>Original Article Content:</h3><p>${result.original_content.substring(0, 500)}...</p>`); // Show snippet of original
+                        // Convert Markdown to HTML before displaying
+                        const rewrittenHtml = marked.parse(result.rewritten_content);
+                        addMessage(`<h3>Rewritten Article:</h3>${rewrittenHtml}`, false, true); // Display rewritten content as HTML
+                    }
+
+                } catch (error) {
+                    messagesContainer.removeChild(loadingMsg);
+                    addMessage(`<div class="error-message">Error: ${error.message}</div>`);
+                } finally {
+                    rewriteBtn.disabled = false;
+                    articleUrlInput.focus();
+                }
+            });
+
+            // Focus input on page load
+            articleUrlInput.focus();
+        </script>
+
+        {% include 'sub/sidebar_js.html' %}
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+fastapi==0.104.1
+uvicorn==0.23.2
+python-dotenv==1.0.0
+SpeechRecognition
+gTTS==2.3.2
+pydub==0.25.1
+jinja2
+gspread
+google-auth
